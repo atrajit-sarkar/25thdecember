@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Greetings</title>
+  <!-- KaTeX CSS and JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <!-- Lottie Animation -->
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px 10px;
+    }
+
+    /* Lottie Background */
+    .lottie-background {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200vw;
+      height: 200vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .lottie-background dotlottie-wc {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Snowflakes animation */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      z-index: 9999;
+      color: #fff;
+      font-size: 1em;
+      animation: fall linear infinite;
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(26, 32, 44, 0.95);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 100px rgba(255, 215, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #c31432 0%, #240b36 100%);
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+      background-size: cover;
+      opacity: 0.3;
+    }
+
+    .header h1 {
+      color: #fff;
+      font-size: clamp(24px, 5vw, 36px);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 1;
+    }
+
+    .header p {
+      color: #ffd700;
+      font-size: clamp(14px, 3vw, 18px);
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .image-section {
+      padding: 50px 20px 40px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(45, 55, 72, 0.6) 50%, rgba(30, 41, 59, 0.8) 100%);
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+    }
+
+    .math-symbol {
+      position: absolute;
+      top: -60px;
+      animation: mathFall linear forwards;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 0 8px var(--symbol-color, #ffd700)) drop-shadow(0 0 15px var(--symbol-color, #ffd700));
+    }
+
+    .math-symbol .katex {
+      color: var(--symbol-color, #ffd700);
+      font-size: 1.3em;
+    }
+
+    .math-symbol .katex .mord,
+    .math-symbol .katex .mbin,
+    .math-symbol .katex .mrel,
+    .math-symbol .katex .mopen,
+    .math-symbol .katex .mclose,
+    .math-symbol .katex .mpunct,
+    .math-symbol .katex .minner {
+      color: inherit;
+    }
+
+    @keyframes mathFall {
+      0% {
+        transform: translateY(0) rotate(-15deg) scale(0.6);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+        transform: translateY(20px) rotate(0deg) scale(1);
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(380px) rotate(15deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    .image-section img {
+      width: 55%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .image-section img:hover {
+      transform: scale(1.02);
+    }
+
+    .message {
+      padding: 30px 30px 40px;
+      color: #e2e8f0;
+      font-size: clamp(15px, 2.5vw, 17px);
+      line-height: 1.8;
+      background: rgba(26, 32, 44, 0.8);
+    }
+
+    .message p {
+      margin-bottom: 20px;
+    }
+
+    .message strong {
+      color: #ffd700;
+      font-weight: 600;
+    }
+
+    .signature {
+      margin-top: 40px !important;
+      padding-top: 20px;
+      border-top: 1px solid rgba(226, 232, 240, 0.2);
+    }
+
+    .footer {
+      background: rgba(17, 24, 39, 0.9);
+      padding: 25px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    /* Image Carousel Styles */
+    .carousel-section {
+      padding: 30px 0;
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.9) 0%, rgba(30, 41, 59, 0.8) 100%);
+      border-top: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    .carousel-title {
+      color: #ffd700;
+      text-align: center;
+      font-size: clamp(18px, 4vw, 24px);
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .carousel-container {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 15px;
+      padding: 10px 20px 20px;
+      scrollbar-width: thin;
+      scrollbar-color: #ffd700 rgba(255, 255, 255, 0.1);
+    }
+
+    .carousel-container::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .carousel-container::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .carousel-container::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #ffd700, #ffb832);
+      border-radius: 10px;
+    }
+
+    .carousel-container::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(90deg, #ffb832, #ffd700);
+    }
+
+    .carousel-item {
+      flex: 0 0 auto;
+      width: 180px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .carousel-item:hover {
+      transform: scale(1.05) translateY(-5px);
+      box-shadow: 0 15px 40px rgba(255, 215, 0, 0.2), 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .carousel-item img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px 5px;
+      }
+
+      .container {
+        border-radius: 15px;
+      }
+
+      .carousel-item {
+        width: 140px;
+      }
+
+      .header {
+        padding: 30px 15px;
+      }
+
+      .image-section {
+        padding: 30px 15px 20px;
+      }
+
+      .image-section img {
+        max-width: 95%;
+      }
+
+      .message {
+        padding: 25px 20px 30px;
+      }
+
+      .footer {
+        padding: 20px 15px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .message {
+        padding: 20px 15px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lottie Background Animation -->
+  <div class="lottie-background">
+    <dotlottie-wc src="https://lottie.host/cb7972da-f7ae-4333-8f5c-584719adf846/YTjhd9JLYS.lottie" autoplay loop speed="0.7"></dotlottie-wc>
+  </div>
+
+  <!-- Snowflakes container -->
+  <div id="snowflakes"></div>
+
+  <div class="container" style="position: relative; z-index: 1;">
+    <!-- Header -->
+    <div class="header">
+      <h1>🎄 Merry Christmas 🎄</h1>
+      <p>25th December</p>
+    <p id="mzv-formula" style="color: #ffd700; margin-top: 15px; position: relative; z-index: 1;"></p>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        function renderFormula() {
+        if (typeof katex !== 'undefined') {
+          katex.render('\\zeta(k_1,k_2,\\cdots,k_r)=\\sum_{m_1>m_2>\\cdots>m_r>0}\\frac{1}{m_1^{k_1}\\cdots m_r^{k_r}}', document.getElementById('mzv-formula'), { throwOnError: false, displayMode: true });
+        } else {
+          setTimeout(renderFormula, 100);
+        }
+        }
+        renderFormula();
+      });
+    </script>
+
+    </div>
+
+    <!-- Image Section -->
+    <div class="image-section" id="math-background">
+      <img src="image.png" alt="Christmas Greeting Card">
+    </div>
+
+    <!-- Message -->
+    <div class="message">
+      <p>
+        Dear <strong>Bachmann 先生</strong>,
+      </p>
+
+      <p>
+        On this joyful occasion of Christmas, I would like to extend my warmest wishes to you.
+        May this festive season bring you peace, happiness, and renewed inspiration in all that you do.
+      </p>
+
+      <p>
+        I remain deeply grateful for your contributions to mathematics and for the inspiration you provide
+        through your work. It is truly a privilege to learn from and look up to scholars of your caliber.
+      </p>
+
+      <p>
+        I hope the coming year is filled with good health, meaningful discoveries, and continued success—
+        both professionally and personally.
+      </p>
+
+      <p>
+        Wishing you a very Merry Christmas and a wonderful New Year ahead.
+      </p>
+
+      <p class="signature">
+        With warm regards,<br>
+        <strong>Atrajit Sarkar</strong>
+      </p>
+    </div>
+
+    <!-- Image Carousel -->
+    <div class="carousel-section">
+      <h2 class="carousel-title">✨ 先生 in New Looks ✨</h2>
+      <div class="carousel-container">
+        <a href="ChatGPT Image Dec 24, 2025, 02_26_25 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_26_25 PM.png" alt="Christmas Image 1">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_27_04 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_27_04 PM.png" alt="Christmas Image 2">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_27_14 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_27_14 PM.png" alt="Christmas Image 3">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_27_24 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_27_24 PM.png" alt="Christmas Image 4">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_27_33 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_27_33 PM.png" alt="Christmas Image 5">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_27_41 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_27_41 PM.png" alt="Christmas Image 6">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_27_49 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_27_49 PM.png" alt="Christmas Image 7">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_30_28 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_30_28 PM.png" alt="Christmas Image 8">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_30_36 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_30_36 PM.png" alt="Christmas Image 9">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_30_46 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_30_46 PM.png" alt="Christmas Image 10">
+        </a>
+        <a href="ChatGPT Image Dec 24, 2025, 02_37_19 PM.png" target="_blank" class="carousel-item">
+          <img src="ChatGPT Image Dec 24, 2025, 02_37_19 PM.png" alt="Christmas Image 11">
+        </a>
+      </div>
+    </div>
+        <!-- Footer -->
+    <div class="footer">
+      Made with warm Christmas wishes from your future student 🎄
+    </div>
+  </div>
+
+  <script>
+    // Create snowflakes
+    function createSnowflake() {
+      const snowflake = document.createElement('div');
+      snowflake.classList.add('snowflake');
+      snowflake.innerHTML = '❄';
+      snowflake.style.left = Math.random() * 100 + '%';
+      snowflake.style.animationDuration = Math.random() * 3 + 5 + 's';
+      snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+      snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+      
+      document.getElementById('snowflakes').appendChild(snowflake);
+      
+      setTimeout(() => {
+        snowflake.remove();
+      }, 8000);
+    }
+
+    // Generate snowflakes continuously
+    setInterval(createSnowflake, 200);
+    
+    // Initial snowflakes
+    for (let i = 0; i < 15; i++) {
+      setTimeout(createSnowflake, i * 100);
+    }
+
+    // Mathematical symbols in LaTeX notation for KaTeX rendering
+    const mathSymbols = [
+      // Zeta function and values
+      '\\zeta', '\\zeta(2)', '\\zeta(3)', '\\zeta(4)', '\\zeta(5)', '\\zeta(s)', '\\zeta(n)',
+      // Multiple Zeta Values (MZVs)
+      '\\zeta(2,1)', '\\zeta(3,1)', '\\zeta(2,2)', '\\zeta(3,2,1)',
+      // Famous zeta value results
+      '\\frac{\\pi^2}{6}', '\\frac{\\pi^4}{90}', '\\frac{\\pi^6}{945}',
+      // Euler-Mascheroni constant
+      '\\gamma',
+      // Bernoulli numbers
+      'B_n', 'B_2', 'B_4', 'B_6', 'B_{2k}',
+      // L-functions and related
+      'L(s)', '\\Gamma(s)', '\\eta(s)', '\\xi(s)',
+      // Integrals and sums
+      '\\int', '\\sum', '\\prod', '\\infty',
+      '\\zeta(3)=\\zeta(2,1)',
+      // Greek letters
+      '\\pi', '\\theta', '\\lambda', '\\Delta', '\\partial', '\\nabla',
+      '\\alpha', '\\beta', '\\sigma', '\\Omega', '\\varepsilon', '\\varphi', '\\psi',
+      // Number sets
+      '\\mathbb{R}', '\\mathbb{C}', '\\mathbb{N}', '\\mathbb{Z}', '\\mathbb{Q}',
+      // Polylogarithm
+      '\\text{Li}_2', '\\text{Li}_3', '\\text{Li}_n',
+      // Modular forms related
+      'E_2', 'E_4', 'E_6', '\\tau', 'q',
+      // Additional MZV notation
+      '\\sum_{n=1}^{\\infty}', '\\frac{1}{n^s}', 's \\in \\mathbb{C}','\\zeta(k_1,k_2,\\cdots,k_r)=\\sum_{m_1>m_2>\\cdots>m_r>0}\\frac{1}{m_1^{k_1}\\cdots m_r^{k_r}}'
+    ];
+    const colors = ['#ffd700', '#ffb832', '#c8ffc8', '#96c8ff'];
+    
+    function createMathSymbol() {
+      const symbol = document.createElement('div');
+      symbol.classList.add('math-symbol');
+      
+      const latex = mathSymbols[Math.floor(Math.random() * mathSymbols.length)];
+      
+      try {
+        katex.render(latex, symbol, {
+          throwOnError: false,
+          displayMode: false
+        });
+      } catch (e) {
+        symbol.innerHTML = latex;
+      }
+      
+      symbol.style.left = Math.random() * 85 + 5 + '%';
+      symbol.style.top = '-60px';
+      symbol.style.animationDuration = Math.random() * 4 + 6 + 's';
+      
+      const scale = Math.random() * 0.4 + 0.8;
+      symbol.style.transform = `scale(${scale})`;
+      
+      const colorIndex = Math.floor(Math.random() * colors.length);
+      symbol.style.setProperty('--symbol-color', colors[colorIndex]);
+      symbol.style.animationDelay = Math.random() * 0.5 + 's';
+      
+      document.getElementById('math-background').appendChild(symbol);
+      
+      setTimeout(() => {
+        symbol.remove();
+      }, 12000);
+    }
+
+    // Wait for KaTeX to load before creating symbols
+    function startMathAnimation() {
+      if (typeof katex !== 'undefined') {
+        // Generate mathematical symbols continuously
+        setInterval(createMathSymbol, 500);
+        
+        // Initial math symbols scattered
+        for (let i = 0; i < 12; i++) {
+          setTimeout(createMathSymbol, i * 100);
+        }
+      } else {
+        setTimeout(startMathAnimation, 100);
+      }
+    }
+    
+    startMathAnimation();
+  </script>
+</body>
+</html>
